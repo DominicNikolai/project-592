@@ -1,129 +1,129 @@
 ---
 const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
-const color = "#1e90ff";
+const color = '#1e90ff';
 ---
 
-<div class="container">
-  <div class="color">
-    <input id="color" type="color" value={color} />
-    <label for="color">
-      <svg fill="none" viewBox="0 0 95 53" width="100">
+<div class='container'>
+  <div class='color'>
+    <input id='color' type='color' value={color} />
+    <label for='color'>
+      <svg fill='none' viewBox='0 0 95 53' width='100'>
         <path
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-width="3"
-          d="M91.9 10.8C77 3.5 65.6-1.6 50.5 7a17 17 0 0 0-8.6 19.8c3.8 15 23-1 14.5-10.1C40.9 0 18 18.8 11 34.4a148 148 0 0 0-5.8 14.3c-1.3 4-1-1.1-1.2-2.7-.2-3-1.2-5.7-1.4-8.7-.4-5.2.5-.3.5 2.1.1 6.8-1.3 12.7 6.8 8.4 1.6-1 10.3-4.8 9-5.3-3.6-1.4-7-4.9-10.4-6-4.6-1.6-6.8-3.9-1.3 1q2.6 2.1 5.4 4.2c3 2.4-1.5 0-1.8-.5-1-1.2-4-2.5-1.3-.3.7.5 3.8 2.3 2.7 2-3.2-.8-6.6-5.2-6-2.7.5 2.2 1.7 2.8 3.7 3.2.7.2 3.8-1.2 2.6-1.5"
-        />
+          stroke='currentColor'
+          stroke-linecap='round'
+          stroke-width='3'
+          d='M91.9 10.8C77 3.5 65.6-1.6 50.5 7a17 17 0 0 0-8.6 19.8c3.8 15 23-1 14.5-10.1C40.9 0 18 18.8 11 34.4a148 148 0 0 0-5.8 14.3c-1.3 4-1-1.1-1.2-2.7-.2-3-1.2-5.7-1.4-8.7-.4-5.2.5-.3.5 2.1.1 6.8-1.3 12.7 6.8 8.4 1.6-1 10.3-4.8 9-5.3-3.6-1.4-7-4.9-10.4-6-4.6-1.6-6.8-3.9-1.3 1q2.6 2.1 5.4 4.2c3 2.4-1.5 0-1.8-.5-1-1.2-4-2.5-1.3-.3.7.5 3.8 2.3 2.7 2-3.2-.8-6.6-5.2-6-2.7.5 2.2 1.7 2.8 3.7 3.2.7.2 3.8-1.2 2.6-1.5'
+        ></path>
       </svg>
       <span>Pick a Color!</span>
     </label>
   </div>
 
-  <ul class="boxes">
-    {shades.map((shade) => (
-      <li class="box" style={`--shade:${shade}`}>{shade}</li>
-    ))}
+  <ul class='boxes'>
+    {
+      shades.map(shade => (
+        <li class='box' style={`--shade:${shade}`}>
+          {shade}
+        </li>
+      ))
+    }
   </ul>
 </div>
 
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap");
+  @import url('https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap');
 
-:root {
-  --color: #1e90ff;
-}
+  :root {
+    --color: #1e90ff;
+  }
 
-@function --color-shade(--color, --shade) {
-  --delta: calc((var(--shade) - 500) / 450);
-  result: oklch(from var(--color)
-    clamp(0.11, calc(L - (var(--delta) * L)), 1)
-    calc(C * (1 - (var(--delta) * var(--delta)) * 0.4))
-    H
-  );
-}
+  @function --color-shade(--color, --shade) {
+    --delta: calc((var(--shade) - 500) / 450);
+    result: oklch(
+      from var(--color) clamp(0.11, calc(L - (var(--delta) * L)), 1)
+        calc(C * (1 - (var(--delta) * var(--delta)) * 0.4)) H
+    );
+  }
 
-@function --contrast(--color) {
-  result: oklch(from var(--color)
-    calc(1.21 - L) C H
-  );
-}
+  @function --contrast(--color) {
+    result: oklch(from var(--color) calc(1.21 - L) C H);
+  }
 
-.container {
-  display: grid;
-  place-items: center;
-  height: 100vh;
-  gap: 3rem;
-}
+  .container {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    gap: 3rem;
+  }
 
-.color {
-  position: relative;
-}
+  .color {
+    position: relative;
+  }
 
-.color input {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  border: 3px solid white;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 16%);
+  .color input {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 16%);
 
     &::-webkit-color-swatch-wrapper {
-        aspect-ratio: 1;
-        display: initial;
-      }
+      aspect-ratio: 1;
+      display: initial;
+    }
 
-      &::-webkit-color-swatch {
-        aspect-ratio: 1;
-        border-radius: var(--radius);
-        border: 0;
-      }
-}
+    &::-webkit-color-swatch {
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      border: 0;
+    }
+  }
 
-.color label {
-  position: absolute;
-  left: 70px;
-  top: -60px;
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  font-family: "Shadows Into Light", cursive;
-  font-size: 2rem;
-  color: #777;
-}
+  .color label {
+    position: absolute;
+    left: 70px;
+    top: -60px;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 2rem;
+    color: #777;
+  }
 
-.boxes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
+  .boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
 
-.box {
-  width: 60px;
-  height: 60px;
-  display: grid;
-  place-items: center;
+  .box {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
 
-  background: --color-shade(var(--color), var(--shade));
-  color: --contrast(--color-shade(var(--color), var(--shade)));
-}
+    background: --color-shade(var(--color), var(--shade));
+    color: --contrast(--color-shade(var(--color), var(--shade)));
+  }
 </style>
 
 <script is:inline>
-const input = document.getElementById("color");
-input.addEventListener("input", (e) => {
-  document.documentElement.style.setProperty("--color", e.target.value);
-});
+  const input = document.getElementById('color');
+  input.addEventListener('input', e => {
+    document.documentElement.style.setProperty('--color', e.target.value);
+  });
 </script>
 
 <script>
-  const inputColor = document.querySelector("#color");
-const boxes = document.querySelector(".boxes");
+  const inputColor = document.querySelector('#color');
+  const boxes = document.querySelector('.boxes');
 
-inputColor.addEventListener("input", ({ target }) =>
-  boxes.style.setProperty("--color", target.value)
-);
+  inputColor.addEventListener('input', ({ target }) =>
+    boxes.style.setProperty('--color', target.value)
+  );
 
-if (!("CSSFunctionRule" in window)) {
-  document.querySelector(".banner").classList.add("not-support");
-}
-
+  if (!('CSSFunctionRule' in window)) {
+    document.querySelector('.banner').classList.add('not-support');
+  }
 </script>
