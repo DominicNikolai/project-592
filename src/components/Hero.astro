@@ -118,7 +118,6 @@ const color = '#1e90ff';
 <script>
   const inputColor = document.querySelector('#color');
   const boxes = document.querySelector('.boxes');
-
   inputColor.addEventListener('input', ({ target }) =>
     boxes.style.setProperty('--color', target.value)
   );
