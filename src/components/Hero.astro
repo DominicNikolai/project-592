@@ -121,7 +121,6 @@ const color = '#1e90ff';
   inputColor.addEventListener('input', ({ target }) =>
     boxes.style.setProperty('--color', target.value)
   );
-
   if (!('CSSFunctionRule' in window)) {
     document.querySelector('.banner').classList.add('not-support');
   }
